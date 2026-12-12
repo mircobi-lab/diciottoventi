@@ -63,6 +63,7 @@ chmod +x diciottoventi
 | `registra 1 analog1` | Cosa arriva al computer sul canale 1-18 |
 | `clock interno` | Sorgente di clock: `interno`, `spdif`, `adat` |
 | `salva` | Scrive le impostazioni nella memoria della scheda |
+| `diagnosi` | Legge tutto e dice quali valori la scheda non rilegge |
 | `misure` | Stampa 10 letture grezze dei misuratori dei 18 ingressi |
 
 Nomi delle sorgenti: `pcm1`…`pcm20` (dal computer), `analog1`…`analog8`, `spdif1`, `spdif2`, `adat1`…`adat8`, `mixa`…`mixh`, `off`.

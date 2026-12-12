@@ -1,6 +1,6 @@
 [package]
 name = "diciottoventi-app"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 description = "Diciottoventi: mixer della Scarlett 18i20 prima generazione (MBStudio91)"
 authors = ["Mirco Baiocco - MBStudio91"]

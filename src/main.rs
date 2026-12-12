@@ -49,6 +49,8 @@ enum Comando {
     Clock { sorgente: String },
     /// Salva le impostazioni nella memoria della scheda
     Salva,
+    /// Legge tutti i valori e dice quali non rispondono
+    Diagnosi,
     /// Legge 10 volte i misuratori dei 18 ingressi e stampa i valori grezzi (per verificare il formato)
     Misure,
 }
@@ -143,6 +145,33 @@ fn esegui(cli: Cli) -> Result<(), String> {
             let k = Clock::da_testo(&sorgente).ok_or("scrivi interno, spdif oppure adat")?;
             c.scrivi(&p::clock(i), &[k as u8])?;
             println!("Clock: {}", k.nome());
+            Ok(())
+        }
+        Comando::Diagnosi => {
+            let s = diciottoventi::mixer::leggi_tutto(c);
+            println!("Valori letti con errore: {}", s.errori);
+            if s.errori > 0 {
+                println!("Quali: {}", diciottoventi::mixer::riassunto_non_letti(&s.non_letti));
+                // ripete la prima lettura fallita per mostrare l'errore preciso
+                if let Some(primo) = s.non_letti.first() {
+                    let (g, k) = primo.split_once(':').unwrap_or((primo.as_str(), "1"));
+                    let n: u8 = k.split('.').next().and_then(|x| x.parse().ok()).unwrap_or(1);
+                    let r = match g {
+                        "matrice" => Some(p::instradamento_matrice(n, i)),
+                        "registra" => Some(p::instradamento_registrazione(n, i)),
+                        "uscita" => Some(p::instradamento_uscita(n, i)),
+                        "volume" => Some(p::volume_master(n, i)),
+                        "muto" => Some(p::muto_master(n, i)),
+                        _ => None,
+                    };
+                    if let Some(r) = r {
+                        match c.leggi(&r, 2) {
+                            Ok(b) => println!("Ripetuta {primo}: risposta {b:02x?}"),
+                            Err(e) => println!("Ripetuta {primo}: {e}"),
+                        }
+                    }
+                }
+            }
             Ok(())
         }
         Comando::Misure => {

@@ -67,6 +67,63 @@ function simulazione() {
   };
 }
 
+// Memoria degli ultimi valori impostati da qui: serve per i valori che la scheda non rilegge.
+const memo = (() => { try { return JSON.parse(localStorage.getItem('diciottoventi.memo') || '{}'); } catch (_) { return {}; } })();
+function nomeValore(c) {
+  switch (c.tipo) {
+    case 'uscita': return 'uscita:' + c.uscita;
+    case 'volume': return 'volume:' + c.uscita;
+    case 'muto': return 'muto:' + c.uscita;
+    case 'matrice': return 'matrice:' + c.ingresso;
+    case 'nodo': return `nodo:${c.ingresso}.${c.mix}`;
+    case 'registra': return 'registra:' + c.canale;
+    case 'clock': return 'clock';
+  }
+}
+function ricorda(c) {
+  if (modo !== 'scheda') return;
+  memo[nomeValore(c)] = c;
+  try { localStorage.setItem('diciottoventi.memo', JSON.stringify(memo)); } catch (_) { /* memoria non disponibile */ }
+}
+// Mette nello stato letto gli ultimi valori impostati da qui, dove la scheda non ha risposto.
+function completaDaMemo(s) {
+  const senza = [];
+  for (const n of s.non_letti || []) {
+    const c = memo[n];
+    if (!c) { senza.push(n); continue; }
+    if (c.tipo === 'uscita') s.uscite[c.uscita - 1].sorgente = c.sorgente;
+    else if (c.tipo === 'volume') s.uscite[c.uscita - 1].volume = c.db;
+    else if (c.tipo === 'muto') s.uscite[c.uscita - 1].muto = c.muto;
+    else if (c.tipo === 'matrice') s.matrice_ingressi[c.ingresso - 1] = c.sorgente;
+    else if (c.tipo === 'nodo') s.matrice_guadagni[c.ingresso - 1][c.mix] = c.db;
+    else if (c.tipo === 'registra') s.registrazione[c.canale - 1] = c.sorgente;
+    else if (c.tipo === 'clock') s.clock = c.clock;
+  }
+  return senza;
+}
+// Selettori senza valore conosciuto: mostrano "NON LETTO" finché non si sceglie.
+function segnaNonLetti(nomi) {
+  document.querySelectorAll('option.non-letto').forEach(o => o.remove());
+  for (const n of nomi) {
+    const [g, k] = n.split(':');
+    let sels = [];
+    if (g === 'matrice') sels = [ui.matIng[k - 1]];
+    else if (g === 'registra') sels = [ui.reg[k - 1]];
+    else if (g === 'uscita') sels = ui.selUscita[k] || [];
+    sels.forEach(sel => {
+      if (!sel) return;
+      const o = document.createElement('option'); o.className = 'non-letto'; o.value = ''; o.textContent = 'Non letto'; o.disabled = true;
+      sel.prepend(o); sel.value = '';
+    });
+  }
+}
+function riassunto(nomi) {
+  const g = {};
+  nomi.forEach(n => { const [a, b] = n.split(':'); (g[a] = g[a] || []).push(b); });
+  const nomiGruppo = { matrice: 'ingressi matrice', registra: 'canali verso il computer', uscita: 'sorgenti uscite', volume: 'volumi', muto: 'muti', nodo: 'nodi matrice', clock: 'clock', sync: 'aggancio' };
+  return Object.entries(g).map(([a, v]) => `${nomiGruppo[a] || a}${v[0] ? ' (' + (v.length > 3 ? v[0] + '-' + v[v.length - 1] : v.join(' ')) + ')' : ''}`).join(', ');
+}
+
 // Invio dei cambi: per ogni controllo parte solo l'ultimo valore, uno alla volta.
 const inAttesa = new Map(), inVolo = new Set();
 function invia(chiave, cambio) {
@@ -76,7 +133,7 @@ function invia(chiave, cambio) {
   (async () => {
     while (inAttesa.has(chiave)) {
       const c = inAttesa.get(chiave); inAttesa.delete(chiave);
-      try { await api('imposta', { cambio: c }); stato('Inviato: ' + descrivi(c)); }
+      try { await api('imposta', { cambio: c }); ricorda(c); stato('Inviato: ' + descrivi(c)); }
       catch (e) { stato('Errore: ' + e, true); }
     }
     inVolo.delete(chiave);
@@ -447,8 +504,13 @@ async function rileggi() {
   stato('Lettura dalla scheda…');
   try {
     const s = await api('leggi_stato');
+    const senza = completaDaMemo(s);
     mostra(s);
-    stato(s.errori ? `Letto, ma ${s.errori} valori non hanno risposto` : 'Tutti i valori letti dalla scheda', s.errori > 0);
+    segnaNonLetti(senza);
+    if (!s.errori) stato('Tutti i valori letti dalla scheda');
+    else stato(`La scheda non rilegge ${s.errori} valori: ${riassunto(s.non_letti)}. ` +
+      (senza.length < s.errori ? 'Uso gli ultimi impostati da qui. ' : '') +
+      (senza.length ? 'Sceglili una volta e l\'app li ricorderà.' : ''), true);
   } catch (e) { stato('Errore: ' + e, true); }
 }
 
