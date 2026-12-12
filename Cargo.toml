@@ -1,0 +1,10 @@
+[package]
+name = "diciottoventi"
+version = "0.1.0"
+edition = "2024"
+description = "Mixer della Focusrite Scarlett 18i20 prima generazione, in Rust (MBStudio91)"
+authors = ["Mirco Baiocco - MBStudio91"]
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+nusb = "0.2.9"
