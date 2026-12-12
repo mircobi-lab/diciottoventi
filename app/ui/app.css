@@ -1,0 +1,182 @@
+/* Diciottoventi: impaginazione sopra il kit mbstudio-hw.css */
+html, body.mbs { height: 100%; margin: 0; overflow: hidden; user-select: none; -webkit-user-select: none; }
+body.mbs { display: flex; flex-direction: column; }
+
+.testata { display: flex; align-items: center; gap: 14px; padding: 14px 18px 10px; }
+.testata .sotto { margin-left: 2px; }
+.gruppo-stato { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.voce { display: flex; align-items: center; gap: 7px; }
+.display { display: flex; align-items: baseline; gap: 5px; padding: 3px 10px 2px; min-width: 86px; justify-content: flex-end; }
+.display .mbs-num { font-size: 24px; line-height: 1; color: var(--led-green); text-shadow: 0 0 6px rgba(62,224,92,.45); }
+.display .unita { font: 300 13px var(--f-label); color: var(--print-dim); text-transform: uppercase; }
+body.mbs #btn-salva.lampo::before { background: var(--led-amber); box-shadow: 0 0 6px var(--led-amber); }
+
+.schede { display: flex; gap: 8px; padding: 2px 18px 10px; }
+body.mbs .schede button.sel::before { background: var(--led-blue); box-shadow: 0 0 6px var(--led-blue); }
+
+main { flex: 1; position: relative; overflow: hidden; }
+.pagina { display: none; height: 100%; box-sizing: border-box; padding: 12px 18px; overflow: auto; }
+.pagina.attiva { display: block; }
+.guida { margin: 0 0 10px; }
+
+/* ---------- Uscite ---------- */
+.strisce { display: grid; grid-template-columns: repeat(10, 1fr); height: 100%; min-height: 470px; }
+.striscia { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 6px;
+  border-left: 1px solid #000; box-shadow: inset 1px 0 0 var(--engrave); }
+.striscia:first-child { border-left: 0; box-shadow: none; }
+.striscia .mbs-chip { font-size: 15px; white-space: nowrap; }
+.striscia .lato { display: grid; grid-template-columns: 12px 1fr; align-items: center; gap: 4px; width: 100%; }
+.striscia .lato span { font: 400 14px var(--f-display); color: var(--print-dim); }
+body.mbs .striscia select { width: 100%; min-width: 0; font-size: 13px; padding: 5px 18px 4px 6px; background-position: right 6px center; }
+.striscia .valore { font: 100 22px/1 var(--f-label); font-variant-numeric: tabular-nums; padding: 3px 6px 2px; min-width: 62px; text-align: center; }
+body.mbs .striscia button.muto { width: 100%; padding-left: 22px; }
+body.mbs .striscia button.muto.on::before { background: var(--led-red); box-shadow: 0 0 6px var(--led-red); }
+.striscia .usa { font: 300 13px var(--f-label); color: var(--print-dim); text-transform: uppercase; text-align: center; min-height: 16px; }
+
+/* fader verticale */
+.fader { position: relative; flex: 1; width: 46px; min-height: 160px; cursor: ns-resize; outline: none; touch-action: none; }
+.fader .scala { position: absolute; inset: 10px 0; background:
+  repeating-linear-gradient(180deg, var(--tick) 0 1px, transparent 1px 25%) left/8px 100% no-repeat,
+  repeating-linear-gradient(180deg, var(--tick) 0 1px, transparent 1px 25%) right/8px 100% no-repeat,
+  repeating-linear-gradient(180deg, rgba(185,187,191,.4) 0 1px, transparent 1px 6.25%) left 2px top/5px 100% no-repeat,
+  repeating-linear-gradient(180deg, rgba(185,187,191,.4) 0 1px, transparent 1px 6.25%) right 2px top/5px 100% no-repeat; }
+.fader .solco { position: absolute; left: 50%; top: 10px; bottom: 10px; width: 6px; margin-left: -3px;
+  background: var(--recess); border-radius: 3px; box-shadow: inset 0 1px 3px #000; border-right: 1px solid var(--recess-edge); }
+.fader .cappuccio { position: absolute; left: 50%; width: 30px; height: 18px; margin: -9px 0 0 -15px; border-radius: 2px;
+  background: linear-gradient(180deg, #1b1c1e 0 44%, var(--print) 44% 56%, #1b1c1e 56%);
+  border: 1px solid #3a3c40; box-shadow: 0 3px 4px #000; }
+.fader:focus-visible .cappuccio { outline: 2px solid var(--led-blue); outline-offset: 2px; }
+
+/* ---------- Matrice ---------- */
+.matrice { display: grid; grid-template-columns: 54px 168px repeat(8, 1fr); gap: 4px 6px; align-items: center; min-width: 980px; }
+.matrice .testa { display: flex; flex-direction: column; align-items: center; gap: 3px; padding-bottom: 4px; }
+.matrice .testa .usa { font: 300 13px var(--f-label); color: var(--print-dim); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.matrice .num { font: 400 16px var(--f-display); color: var(--print); letter-spacing: .08em; }
+body.mbs .matrice select { width: 100%; font-size: 13px; padding: 3px 22px 2px 7px; }
+.nodo { position: relative; height: 24px; cursor: ns-resize; outline: none; overflow: hidden; touch-action: none; }
+.nodo .barra { position: absolute; left: 0; bottom: 0; top: 0; background: linear-gradient(90deg, rgba(62,224,92,.10), rgba(62,224,92,.28)); }
+.nodo .mbs-led { position: absolute; left: 7px; top: 8px; }
+.nodo .db { position: absolute; right: 7px; top: 3px; font: 300 14px/18px var(--f-label); font-variant-numeric: tabular-nums; color: var(--print); }
+.nodo.spento .db { color: #55585d; }
+.nodo:focus-visible { outline: 2px solid var(--led-blue); outline-offset: 1px; }
+
+/* ---------- Verso il computer ---------- */
+.registra { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px 18px; max-width: 1180px; }
+.registra .canale { display: flex; flex-direction: column; gap: 6px; }
+.registra .canale .mbs-chip { align-self: flex-start; }
+
+/* ---------- Avviso e piede ---------- */
+.avviso { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(5,5,6,.72); }
+.avviso[hidden] { display: none; }
+.avviso .riquadro { padding: 22px 26px; max-width: 460px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.avviso p { margin: 0; text-transform: none; letter-spacing: .03em; font-size: 14px; line-height: 1.45; }
+.avviso .tasti { display: flex; gap: 10px; }
+
+.piede { padding: 0 18px 8px; }
+.riga-piede { display: flex; align-items: center; justify-content: space-between; padding-top: 7px; }
+#txt-stato.errore { color: var(--led-red); }
+
+@media (prefers-reduced-motion: reduce) { body.mbs button { transition: none; } }
+
+body.mbs select { text-transform: uppercase; }
+
+/* ---------- Pannello a rack (frontale e retro) ---------- */
+.etichetta-rack { display: flex; align-items: center; gap: 10px; margin: 2px 0 6px; }
+.rack { position: relative; display: flex; align-items: stretch; height: 232px; margin-bottom: 14px; min-width: 1100px;
+  border-radius: 4px; box-shadow: 0 6px 14px rgba(0,0,0,.7), 0 0 0 1px #000; }
+/* orecchie rosse anodizzate con le asole delle viti */
+.orecchia { width: 30px; flex: none; position: relative;
+  background: linear-gradient(90deg, #6d0a0e, #b3141b 30%, #c8222a 55%, #8f0f14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.5); }
+.orecchia:first-child { border-radius: 4px 0 0 4px; } .orecchia:last-child { border-radius: 0 4px 4px 0; }
+.orecchia::before, .orecchia::after { content: ""; position: absolute; left: 8px; width: 14px; height: 22px; border-radius: 7px;
+  background: #0a0a0b; box-shadow: inset 0 2px 3px #000, 0 1px 0 rgba(255,255,255,.2); }
+.orecchia::before { top: 22px; } .orecchia::after { bottom: 22px; }
+.faccia { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 14px; position: relative;
+  background: linear-gradient(#1b1c1e, #0e0e0f); border-top: 1px solid #2e3034; border-bottom: 1px solid #000; }
+.bordo-rosso { position: absolute; left: 0; right: 0; height: 6px; background: linear-gradient(#b3141b, #7c0c10); }
+.bordo-rosso.su { top: 0; } .bordo-rosso.giu { bottom: 0; }
+.blocco { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.blocco .sigla { font: 300 13px var(--f-label); letter-spacing: .1em; text-transform: uppercase; color: var(--print); white-space: nowrap; }
+.blocco .sigla.dim { color: var(--print-dim); }
+.vsep { align-self: stretch; width: 0; border-left: 1px solid #000; border-right: 1px solid var(--engrave); margin: 6px 0; }
+
+/* marchio sul frontale */
+.marchio-rack { align-items: flex-start; gap: 8px; }
+.marchio-rack .mbs-logo { height: 20px; }
+.marchio-rack .mbs-badge { font-size: 19px; }
+
+/* prese disegnate */
+.combo { width: 58px; height: 58px; border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 50% 40%, #2a2b2e, #0b0b0c 70%); border: 2px solid #3b3d41; box-shadow: 0 2px 4px #000, inset 0 0 0 4px #111; }
+.combo::before { content: ""; position: absolute; inset: 17px; border-radius: 50%; background: #000; box-shadow: inset 0 2px 4px #000, 0 0 0 2px #26282b; }
+.combo i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #000; box-shadow: inset 0 1px 1px #000; }
+.combo i:nth-child(1) { left: 12px; top: 18px; } .combo i:nth-child(2) { right: 12px; top: 18px; } .combo i:nth-child(3) { left: 24px; bottom: 9px; }
+.combo.piccola { width: 46px; height: 46px; } .combo.piccola::before { inset: 13px; }
+.combo.piccola i:nth-child(1) { left: 9px; top: 14px; } .combo.piccola i:nth-child(2) { right: 9px; top: 14px; } .combo.piccola i:nth-child(3) { left: 18px; bottom: 6px; }
+.jack { width: 34px; height: 34px; border-radius: 50%; position: relative; background: radial-gradient(circle, #000 34%, #2b2c2f 36%, #121314 62%, #3a3c40 64%, #1a1b1d 72%);
+  box-shadow: 0 2px 3px #000; }
+.rca { width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle, #000 18%, #c9c9c4 21%, #8f908c 40%, #1a1b1d 44%, #36383c 60%, #111 64%); box-shadow: 0 2px 3px #000; }
+.din { width: 40px; height: 40px; border-radius: 50%; position: relative; background: radial-gradient(circle, #050506 55%, #8f908c 58%, #4a4b4e 70%, #18191b 74%); box-shadow: 0 2px 3px #000; }
+.ottica { width: 30px; height: 22px; border-radius: 3px; background: linear-gradient(#050506, #111); border: 2px solid #3a3c40; box-shadow: inset 0 0 0 5px #000; }
+.usb { width: 30px; height: 28px; border-radius: 3px; background: #050506; border: 2px solid #8f908c; box-shadow: inset 0 0 0 6px #000; }
+.cuffia { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #000 30%, #8f908c 33%, #4a4b4e 48%, #18191b 52%); box-shadow: 0 2px 3px #000; }
+
+/* anello LED dei livelli d'ingresso */
+.anello { width: 40px; height: 40px; border-radius: 50%; position: relative; cursor: default;
+  background: conic-gradient(from 225deg, var(--c, #3ee05c) 0 calc(var(--l, 0) * 270deg), #1b1d1f 0 270deg, transparent 0); }
+.anello::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(from 225deg, transparent 0 8deg, #0e0e0f 8deg 13.5deg); }
+.anello::after { content: ""; position: absolute; inset: 6px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #2b2c2f, #0d0d0e 75%); box-shadow: 0 2px 4px #000, inset 0 1px 0 rgba(255,255,255,.08); }
+.anello.picco { filter: drop-shadow(0 0 4px var(--c)); }
+
+/* misuratori nel display */
+.display-misure { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 6px; }
+.colonne { display: flex; gap: 3px; height: 92px; align-items: stretch; }
+.colonna { width: 7px; display: flex; flex-direction: column-reverse; gap: 2px; }
+.colonna b { flex: 1; border-radius: 1px; background: #16181a; }
+.colonna b.on { background: var(--led-green); box-shadow: 0 0 4px rgba(62,224,92,.6); }
+.colonna b.on.g { background: var(--led-amber); box-shadow: 0 0 4px rgba(255,176,32,.6); }
+.colonna b.on.r { background: var(--led-red); box-shadow: 0 0 4px rgba(255,59,48,.7); }
+.colonna.gap { margin-left: 5px; }
+.sotto-misure { display: flex; justify-content: space-between; font: 300 13px var(--f-label); color: var(--print-dim); text-transform: uppercase; letter-spacing: .08em; }
+.spie { display: flex; gap: 16px; }
+.spia { display: flex; align-items: center; gap: 6px; font: 300 13px var(--f-label); letter-spacing: .08em; text-transform: uppercase; color: var(--print); }
+
+/* manopole */
+.manopola { width: var(--d, 64px); height: var(--d, 64px); position: relative; cursor: ns-resize; outline: none; touch-action: none; }
+.manopola .tacche { position: absolute; inset: -7px; border-radius: 50%;
+  background: repeating-conic-gradient(from 225deg, var(--tick) 0 1.2deg, transparent 1.2deg 27deg); 
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%); mask: radial-gradient(circle, transparent 62%, #000 63%);
+  clip-path: polygon(50% 50%, 0 100%, 0 0, 100% 0, 100% 100%); }
+.manopola .corpo { position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(#1c1d1f 0 6deg, #0c0c0d 6deg 12deg);
+  box-shadow: 0 4px 6px #000, inset 0 0 0 1px #3a3c40; }
+.manopola .corpo::before { content: ""; position: absolute; inset: 14%; border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #2c2d30, #0e0e0f 75%); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
+.manopola .indice { position: absolute; left: 50%; top: 9%; width: 3px; height: 32%; margin-left: -1.5px; background: var(--print); border-radius: 2px; transform-origin: 50% 128%; }
+.manopola:focus-visible .corpo { outline: 2px solid var(--led-blue); outline-offset: 3px; }
+.valore-man { font: 100 18px/1 var(--f-label); font-variant-numeric: tabular-nums; min-width: 46px; text-align: center; padding: 2px 6px; }
+body.mbs .faccia button { padding: 5px 9px 3px 21px; font-size: 14px; }
+body.mbs .faccia button.on.rosso::before { background: var(--led-red); box-shadow: 0 0 6px var(--led-red); }
+
+/* retro: prese di uscita con il selettore sotto */
+.presa { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 66px; }
+.presa .n { font: 400 15px var(--f-display); color: var(--print); letter-spacing: .06em; }
+body.mbs .presa select { width: 66px; font-size: 13px; padding: 2px 14px 1px 4px; background-position: right 4px center; text-align: center; }
+.griglia-uscite { display: grid; grid-template-columns: repeat(5, 66px); gap: 6px 6px; }
+.griglia-adat { display: grid; grid-template-columns: repeat(4, 64px); gap: 4px; }
+body.mbs .griglia-adat select { width: 64px; font-size: 13px; padding: 2px 12px 1px 4px; background-position: right 3px center; }
+.griglia-adat .cella { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.griglia-adat .cella span { font: 300 13px var(--f-label); color: var(--print-dim); }
+.fila { display: flex; gap: 10px; align-items: center; }
+
+.sigla-modello { font: 400 34px/1 var(--f-display); letter-spacing: .04em; color: var(--print-dim); }
+.sigla-modello b { font-weight: 400; color: var(--print); }
+.sigla-modello i { font: 700 26px/1 var(--f-label); font-style: normal; text-transform: none; color: var(--print-dim); margin: 0 1px; }
+.modello { text-transform: none; }
+.marchio-rack { min-width: 120px; }
+.marchio-rack .mbs-logo { height: 18px; }
+
+.fronte .fila { gap: 7px; }

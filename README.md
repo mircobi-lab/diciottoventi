@@ -4,7 +4,29 @@ Controllo del mixer della Focusrite Scarlett 18i20 di prima generazione (USB 123
 
 Scarlett Mix Control non funziona più da macOS Tahoe 26 in poi. La scheda continua a suonare perché è class compliant, ma routing, matrice e volumi delle uscite restano bloccati sull'ultima configurazione salvata. Diciottoventi parla direttamente con la scheda via USB e prende il posto del software originale.
 
-Questa è la prima versione: un programma a riga di comando che serve a verificare che il protocollo funzioni sul Mac. L'interfaccia grafica in stile MBStudio91 arriva dopo.
+Ci sono due programmi. L'app Diciottoventi ha l'interfaccia MBStudio91: pannello frontale e retro come la scheda, uscite, matrice e canali verso il computer. Il programma `diciottoventi` a riga di comando fa le stesse cose da Terminale.
+
+## App
+
+Scarica `Diciottoventi-app-macos.zip` dalla release "ultima":
+https://github.com/mircobi-lab/diciottoventi/releases/download/ultima/Diciottoventi-app-macos.zip
+
+L'app non è firmata con un certificato Apple. Dopo averla scompattata e spostata in Applicazioni, al primo avvio:
+
+```
+xattr -cr /Applications/Diciottoventi.app
+```
+
+Pagine:
+
+- **Pannello**: frontale con i livelli degli ingressi e le manopole Monitor (uscite 1/2), Cuffia 1 (7/8) e Cuffia 2 (9/10); retro con un selettore sotto ogni presa di uscita. Il guadagno degli ingressi si regola con le manopole della scheda, il software non lo controlla.
+- **Uscite**: le 10 coppie con sorgente, fader e muto.
+- **Matrice**: 18 ingressi per 8 mix. Trascina su e giù o usa la rotella; doppio clic = 0 dB, alt-clic = spento.
+- **Verso il computer**: cosa arriva al Mac su ciascuno dei 18 canali.
+
+Senza scheda collegata l'app propone la modalità demo, che non tocca l'USB.
+
+I misuratori degli ingressi sono sperimentali: il formato dei valori va ancora verificato sulla scheda con `diciottoventi misure`.
 
 ## Scaricare
 
@@ -41,6 +63,7 @@ chmod +x diciottoventi
 | `registra 1 analog1` | Cosa arriva al computer sul canale 1-18 |
 | `clock interno` | Sorgente di clock: `interno`, `spdif`, `adat` |
 | `salva` | Scrive le impostazioni nella memoria della scheda |
+| `misure` | Stampa 10 letture grezze dei misuratori dei 18 ingressi |
 
 Nomi delle sorgenti: `pcm1`…`pcm20` (dal computer), `analog1`…`analog8`, `spdif1`, `spdif2`, `adat1`…`adat8`, `mixa`…`mixh`, `off`.
 
@@ -65,6 +88,8 @@ Riassunto in `src/protocollo.rs`:
 - [x] protocollo e test del formato dei pacchetti
 - [x] riga di comando con modalità simulata
 - [x] compilazione su GitHub Actions, binario universale per Intel e Apple silicon
-- [ ] prova sulla scheda vera (Mac mini, Monterey)
-- [ ] interfaccia grafica MBStudio91
-- [ ] meter, preset, MIDI Learn
+- [x] letture sulla scheda vera (4 su 4)
+- [x] app con interfaccia MBStudio91 (Tauri)
+- [ ] verifica delle scritture sulla scheda vera
+- [ ] formato dei misuratori
+- [ ] preset, MIDI Learn

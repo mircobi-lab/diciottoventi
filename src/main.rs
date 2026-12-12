@@ -1,12 +1,10 @@
 //! Diciottoventi: controllo del mixer della Focusrite Scarlett 18i20 di prima
 //! generazione, scritto in Rust. Prototipo a riga di comando.
 
-mod protocollo;
-mod usb;
 
 use clap::{Parser, Subcommand};
-use protocollo::{self as p, Clock, Sorgente};
-use usb::{Canale, Scheda, Simulata};
+use diciottoventi::protocollo::{self as p, Clock, Sorgente};
+use diciottoventi::usb::{self, Canale, Scheda, Simulata};
 
 #[derive(Parser)]
 #[command(name = "diciottoventi", version, about = "Mixer della Scarlett 18i20 prima generazione (MBStudio91)")]
@@ -51,6 +49,8 @@ enum Comando {
     Clock { sorgente: String },
     /// Salva le impostazioni nella memoria della scheda
     Salva,
+    /// Legge 10 volte i misuratori dei 18 ingressi e stampa i valori grezzi (per verificare il formato)
+    Misure,
 }
 
 fn main() {
@@ -143,6 +143,14 @@ fn esegui(cli: Cli) -> Result<(), String> {
             let k = Clock::da_testo(&sorgente).ok_or("scrivi interno, spdif oppure adat")?;
             c.scrivi(&p::clock(i), &[k as u8])?;
             println!("Clock: {}", k.nome());
+            Ok(())
+        }
+        Comando::Misure => {
+            for _ in 0..10 {
+                let v = diciottoventi::mixer::leggi_misure(c)?;
+                println!("{v:?}");
+                std::thread::sleep(std::time::Duration::from_millis(300));
+            }
             Ok(())
         }
         Comando::Salva => {

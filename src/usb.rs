@@ -10,7 +10,7 @@ use crate::protocollo::{self as p, Richiesta};
 
 const ATTESA: Duration = Duration::from_millis(500);
 
-pub trait Canale {
+pub trait Canale: Send + Sync {
     fn leggi(&self, r: &Richiesta, lunghezza: u16) -> Result<Vec<u8>, String>;
     fn scrivi(&self, r: &Richiesta, dati: &[u8]) -> Result<(), String>;
     fn intf(&self) -> u8;

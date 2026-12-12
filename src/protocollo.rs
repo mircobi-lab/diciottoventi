@@ -195,6 +195,11 @@ pub fn clock(intf: u8) -> Richiesta { Richiesta::cur(unita::CLOCK, 0x01, 0, intf
 pub fn frequenza(intf: u8) -> Richiesta { Richiesta::cur(unita::FREQ, 0x01, 0, intf) }
 /// Stato di aggancio del clock (lettura MEM, 1 byte: 1 = agganciato).
 pub fn sync(intf: u8) -> Richiesta { Richiesta::mem(unita::MATRICE, 0x0002, intf) }
+/// Misuratori di picco (lettura MEM). Gruppo 0 = 18 ingressi, 2 byte per canale.
+/// Formato del valore ancora da verificare sulla scheda: per ora trattato come u16 lineare.
+pub fn misure(gruppo: u16, intf: u8) -> Richiesta { Richiesta::mem(unita::MATRICE, gruppo, intf) }
+pub const MISURE_INGRESSI: u16 = 0x0000;
+
 /// Salvataggio nella memoria della scheda (scrittura MEM, dato 0xa5).
 pub fn salva(intf: u8) -> Richiesta { Richiesta::mem(unita::MATRICE, 0x005a, intf) }
 pub const DATO_SALVA: [u8; 1] = [0xa5];

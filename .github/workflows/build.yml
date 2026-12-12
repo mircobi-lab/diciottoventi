@@ -25,12 +25,12 @@ jobs:
           rustup target add x86_64-apple-darwin aarch64-apple-darwin
 
       - name: Test del protocollo
-        run: cargo test --release
+        run: cargo test --release -p diciottoventi
 
       - name: Compila Intel e Apple silicon
         run: |
-          cargo build --release --target x86_64-apple-darwin
-          cargo build --release --target aarch64-apple-darwin
+          cargo build --release -p diciottoventi --target x86_64-apple-darwin
+          cargo build --release -p diciottoventi --target aarch64-apple-darwin
 
       - name: Unisci in un binario universale
         run: |
@@ -44,6 +44,21 @@ jobs:
           cp README.md dist/
           cd dist && zip -9 diciottoventi-macos-universale.zip diciottoventi README.md
 
+      - name: App Diciottoventi (Tauri, universale)
+        working-directory: app
+        run: |
+          npx --yes @tauri-apps/cli@2 build --target universal-apple-darwin --bundles app
+          APP=$(ls -d ../target/universal-apple-darwin/release/bundle/macos/*.app | head -1)
+          echo "App: $APP"
+          lipo -info "$APP/Contents/MacOS/"*
+          ditto -c -k --sequesterRsrc --keepParent "$APP" ../dist/Diciottoventi-app-macos.zip
+
+      - name: App da scaricare
+        uses: actions/upload-artifact@v4
+        with:
+          name: Diciottoventi-app-macos
+          path: dist/Diciottoventi-app-macos.zip
+
       - name: File da scaricare
         uses: actions/upload-artifact@v4
         with:
@@ -54,7 +69,9 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/diciottoventi-macos-universale.zip
+          files: |
+            dist/diciottoventi-macos-universale.zip
+            dist/Diciottoventi-app-macos.zip
 
       - name: Aggiorna la release "ultima" (a ogni push su main)
         if: github.ref == 'refs/heads/main'
@@ -62,7 +79,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete ultima --yes --cleanup-tag 2>/dev/null || true
-          gh release create ultima dist/diciottoventi-macos-universale.zip \
+          gh release create ultima dist/diciottoventi-macos-universale.zip dist/Diciottoventi-app-macos.zip \
             --title "Ultima compilazione" \
-            --notes "Compilata da GitHub Actions dal commit ${GITHUB_SHA::7}. Binario universale macOS (Intel e Apple silicon), da Catalina 10.15 in su." \
+            --notes "Compilata da GitHub Actions dal commit ${GITHUB_SHA::7}. App Diciottoventi e programma a riga di comando, universali macOS (Intel e Apple silicon), da Catalina 10.15 in su." \
             --prerelease --target "$GITHUB_SHA"

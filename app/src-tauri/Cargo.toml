@@ -1,0 +1,15 @@
+[package]
+name = "diciottoventi-app"
+version = "0.2.0"
+edition = "2021"
+description = "Diciottoventi: mixer della Scarlett 18i20 prima generazione (MBStudio91)"
+authors = ["Mirco Baiocco - MBStudio91"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+diciottoventi = { path = "../.." }

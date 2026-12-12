@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Diciottoventi · MBStudio91</title>
+<link rel="stylesheet" href="mbstudio-hw.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="mbs">
+
+<header class="testata">
+  <span class="mbs-brand"><i class="mbs-logo"></i><span class="mbs-badge">Diciottoventi</span></span>
+  <span class="sotto mbs-print mbs-dim">Per Scarlett <span class="modello">18i20</span> · 1a gen</span>
+
+  <div class="gruppo-stato">
+    <div class="voce"><span id="led-colleg" class="mbs-led"></span><span id="txt-colleg" class="mbs-print">Ricerca…</span></div>
+    <div class="voce">
+      <span class="mbs-print mbs-dim">Clock</span>
+      <select id="sel-clock" aria-label="Sorgente di clock">
+        <option value="1">Interno</option><option value="2">S/PDIF</option><option value="3">ADAT</option>
+      </select>
+    </div>
+    <div class="voce"><span id="led-sync" class="mbs-led"></span><span id="txt-sync" class="mbs-print">—</span></div>
+    <div class="display mbs-recess"><span id="txt-freq" class="mbs-num">—</span><span class="unita">Hz</span></div>
+    <button id="btn-rileggi" title="Rilegge tutti i valori dalla scheda">Rileggi</button>
+    <button id="btn-salva" class="led" title="Scrive le impostazioni nella memoria della scheda">Salva in scheda</button>
+  </div>
+</header>
+
+<nav class="schede" role="tablist">
+  <button role="tab" data-pag="pannello" class="led sel">Pannello</button>
+  <button role="tab" data-pag="uscite" class="led">Uscite</button>
+  <button role="tab" data-pag="matrice" class="led">Matrice</button>
+  <button role="tab" data-pag="registra" class="led">Verso il computer</button>
+</nav>
+<hr class="mbs-engraved">
+
+<main>
+  <section id="pag-pannello" class="pagina attiva" aria-label="Pannello frontale e posteriore">
+    <div class="etichetta-rack"><span class="mbs-chip">Frontale</span><span class="mbs-print mbs-dim">Le manopole regolano il volume delle uscite via software · il guadagno degli ingressi resta sulla scheda</span></div>
+    <div id="fronte" class="rack fronte"></div>
+    <div class="etichetta-rack"><span class="mbs-chip">Retro</span><span class="mbs-print mbs-dim">Sotto ogni presa di uscita scegli cosa ci arriva</span></div>
+    <div id="retro" class="rack retro"></div>
+  </section>
+
+  <section id="pag-uscite" class="pagina" aria-label="Uscite">
+    <div id="strisce" class="strisce"></div>
+  </section>
+
+  <section id="pag-matrice" class="pagina" aria-label="Matrice">
+    <div class="guida mbs-print mbs-dim">Trascina su e giù o usa la rotella per il guadagno · doppio clic = 0 dB · alt-clic = spento</div>
+    <div id="matrice" class="matrice"></div>
+  </section>
+
+  <section id="pag-registra" class="pagina" aria-label="Canali verso il computer">
+    <div class="guida mbs-print mbs-dim">Cosa arriva al Mac su ciascuno dei 18 ingressi della scheda audio</div>
+    <div id="registra" class="registra"></div>
+  </section>
+
+  <div id="avviso" class="avviso" hidden>
+    <div class="riquadro mbs-recess">
+      <span class="mbs-chip">Scheda non trovata</span>
+      <p id="avviso-testo" class="mbs-print"></p>
+      <div class="tasti"><button id="btn-riprova">Riprova</button><button id="btn-demo" class="led">Modalità demo</button></div>
+    </div>
+  </div>
+</main>
+
+<footer class="piede">
+  <hr class="mbs-engraved">
+  <div class="riga-piede">
+    <span id="txt-stato" class="mbs-print mbs-dim">Pronto</span>
+    <span class="mbs-deboss"><i class="mbs-logo"></i></span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
