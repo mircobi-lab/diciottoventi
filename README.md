@@ -8,7 +8,7 @@ Questa è la prima versione: un programma a riga di comando che serve a verifica
 
 ## Scaricare
 
-Su GitHub, nella scheda Actions, apri l'ultima compilazione riuscita e scarica `diciottoventi-macos-universale`. Lo stesso file è allegato alle Release. Il binario è universale e gira sia sui Mac Intel sia sui Mac Apple silicon, da Catalina 10.15 in su.
+L'ultima compilazione si scarica senza login da qui: https://github.com/mircobi-lab/diciottoventi/releases/download/ultima/diciottoventi-macos-universale.zip. La stessa versione è anche nella scheda Actions. Il binario è universale e gira sia sui Mac Intel sia sui Mac Apple silicon, da Catalina 10.15 in su.
 
 Il binario non è firmato con un certificato Apple. Al primo avvio togli la quarantena:
 
